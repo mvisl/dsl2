@@ -1,6 +1,13 @@
 # Changelog
 
-## 1.2.42 - 2026-11-19
+## 1.2.43 - 2026-12-03
+
+- Report both versions when the local guide differs from the published release.
+- Continue using the latest available guide while an update is pending.
+
+## 1.2.42
+
+Preserve source generation, continuous top surfaces and visible navigation; verify the real delivered screen.
 
 - Keep the bottom safe area and Home Indicator on the same surface as the tab bar.
 - Distinguish Original/Current, F1 and F2 from actual consumer modes, independently of product and account context.

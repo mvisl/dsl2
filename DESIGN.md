@@ -1,7 +1,7 @@
 ---
 design_reference_id: mobile-app-design
-version: 1.2.42
-last_updated: 2026-11-19
+version: 1.2.43
+last_updated: 2026-12-03
 status: draft-for-ai-prototyping
 canonical_url: https://mvisl.github.io/dsl2/DESIGN.md
 changelog_url: https://mvisl.github.io/dsl2/CHANGELOG.md
@@ -35,13 +35,7 @@ Use this logic:
 3. If `manifest_url` is a real URL, fetch the manifest first and compare `latestVersion` with this file's `version`.
 4. If `manifest_url` is unavailable but `canonical_url` is a real URL, fetch the canonical `DESIGN.md` from that URL.
 5. Compare `version` and `last_updated`.
-6. If the remote version is newer, stop and say clearly:
-
-```text
-This Design System DESIGN.md is outdated. Please update it from the canonical source before continuing:
-<canonical_url>
-```
-
+6. If the remote version is newer, report both versions and recommend updating. This is advisory. Continue with the latest available source and disclose its version.
 7. If the file is older than `freshness_max_age_days`, warn clearly even if the remote file cannot be checked.
 8. If `canonical_url` is still `TODO_ADD_GITHUB_RAW_DESIGN_MD_URL`, say clearly:
 
@@ -57,11 +51,11 @@ Simple update methods:
 - If using a raw GitHub file: download the latest `DESIGN.md` from `canonical_url` and replace the local copy.
 - If neither is possible: download the latest package from the public/internal download page or the canonical URL.
 
-Do not silently continue with an outdated file.
+Report which version is in use whenever the local and published versions differ.
 
 ## Status
 
-Version: 1.2.42 draft for AI prototyping
+Version: 1.2.43 draft for AI prototyping
 
 Last updated: 2026-11-19
 
