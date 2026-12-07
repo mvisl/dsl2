@@ -1,6 +1,13 @@
 # Changelog
 
-## 1.2.43 - 2026-12-03
+## 1.2.44 - 2026-12-07
+
+- Reuse the two-part modal backdrop for applicable bottom overlays. Join both gradients at 70% opacity.
+- Keep scrolling content behind a floating island and leave enough bottom scroll clearance for its last row.
+
+## 1.2.43
+
+Report the version in use and recommend updating when a newer guide is available.
 
 - Report both versions when the local guide differs from the published release.
 - Continue using the latest available guide while an update is pending.

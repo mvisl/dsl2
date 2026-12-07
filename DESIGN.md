@@ -1,7 +1,7 @@
 ---
 design_reference_id: mobile-app-design
-version: 1.2.43
-last_updated: 2026-12-03
+version: 1.2.44
+last_updated: 2026-12-07
 status: draft-for-ai-prototyping
 canonical_url: https://mvisl.github.io/dsl2/DESIGN.md
 changelog_url: https://mvisl.github.io/dsl2/CHANGELOG.md
@@ -55,7 +55,7 @@ Report which version is in use whenever the local and published versions differ.
 
 ## Status
 
-Version: 1.2.43 draft for AI prototyping
+Version: 1.2.44 draft for AI prototyping
 
 Last updated: 2026-11-19
 
@@ -629,6 +629,8 @@ Badges, selected tab pills, and rounded icon buttons should use full capsule log
 ### Composition before a radius value
 
 Select the component and its action layout before resolving corner variables. A full-width lower row of one or two large actions uses the modal top-corner role (`Modal`) and lower-corner role (`ModalDown`). A compact action row and a surface without actions are separate patterns; do not enlarge their lower corners merely because another modal uses a large-action footer. Retain the documented scoped policy and verify the outer surface together with its clipped footer.
+
+For a bottom modal or floating terminal island that sits over scrolling content, reuse the standard two-part backdrop. From the bottom of the surface to its top edge, opacity goes from 100% to 70%; above that edge, a separate gradient goes from 70% to 0%. Both parts meet at 70% and use the same modal backdrop color. Keep the scroll viewport behind the island and reserve enough bottom scroll padding to bring the last row fully into view. Where the same island overlays different tabs, control both gradient parts with one component property.
 
 Do not use glass treatment as a reason to substitute another corner value. Preserve the role binding and resolve its aliases in the actual generation mode. The numbers below describe inspected source contracts; they are not permission to restyle every card, nor proof that every current consumer has been migrated.
 

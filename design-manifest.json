@@ -1,7 +1,7 @@
 {
   "id": "mobile-app-design",
-  "latestVersion": "1.2.43",
-  "updatedAt": "2026-12-03",
+  "latestVersion": "1.2.44",
+  "updatedAt": "2026-12-07",
   "freshnessCheckPolicy": "on_session_start_max_once_per_day",
   "designUrl": "https://mvisl.github.io/dsl2/DESIGN.md",
   "changelogUrl": "https://mvisl.github.io/dsl2/CHANGELOG.md",
@@ -10,8 +10,8 @@
   "figmaMcpRecommended": true,
   "sourceAccess": "authorized-registry-supplied-separately",
   "publicationStatus": "published",
-  "lastPublishedVersion": "1.2.43",
-  "lastPublishedAt": "2026-12-03",
-  "publishNotBefore": "2026-12-04",
+  "lastPublishedVersion": "1.2.44",
+  "lastPublishedAt": "2026-12-07",
+  "publishNotBefore": "2026-12-08",
   "lastPublishedUrl": "https://mvisl.github.io/dsl2/"
 }
