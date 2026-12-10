@@ -1,7 +1,7 @@
 ---
 design_reference_id: mobile-app-design
-version: 1.2.44
-last_updated: 2026-12-07
+version: 1.2.45
+last_updated: 2026-12-10
 status: draft-for-ai-prototyping
 canonical_url: https://mvisl.github.io/dsl2/DESIGN.md
 changelog_url: https://mvisl.github.io/dsl2/CHANGELOG.md
@@ -55,7 +55,7 @@ Report which version is in use whenever the local and published versions differ.
 
 ## Status
 
-Version: 1.2.44 draft for AI prototyping
+Version: 1.2.45 draft for AI prototyping
 
 Last updated: 2026-11-19
 
@@ -321,6 +321,12 @@ token must affect only buttons that inherit it. A block or specific component ma
 override an inherited role through another named token; expose the override,
 its source, affected scope and reset-to-inherited behavior. Matching numeric
 values alone do not establish a shared semantic role.
+
+Publish size variables that represent a shared role, such as a reference
+viewport or an established spacing or radius scale. Keep dimensions measured
+from a single screen, illustration or component local to their source. If an
+existing source measurement is bound, keep the binding intact and hide the
+variable from the shared library catalogue.
 
 Keep typography in bound text styles and variables, effects in bound styles or
 tokens, and repeated structures in components. Source-backed fractional artwork
@@ -1135,6 +1141,13 @@ progression from atoms through molecules to organisms, with readable state and
 property comparisons. A single mixed Components warehouse or a new index alone
 is not sufficient. Place whole families together and preserve component identity,
 instance relationships, text styles, variables and real structural/state axes.
+
+Keep the primary page names and order familiar from the previous library.
+Give substantial families such as Cards their own pages. Put working studies
+and migration material below one clear divider. On each canvas, use separate
+sections with short titles and enough space between them to read the families
+at overview zoom. At closer zoom, make subgroup titles and individual
+component and state labels easy to find.
 
 Family, structural complexity and approval status are independent dimensions.
 Moving a legacy family into a clean category does not make it approved F2.

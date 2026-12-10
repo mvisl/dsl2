@@ -34,7 +34,7 @@
             <a class="brand" href="./index.html">
               <span>Design System</span>
             </a>
-            <div class="topbar__meta"><a class="topbar-link" href="./developer/owner.html">Constructor</a><span class="version">v1.2.44 · Updated 2026-12-07</span></div>
+            <div class="topbar__meta"><a class="topbar-link" href="./developer/owner.html">Constructor</a><span class="version">v1.2.45 · Updated 2026-12-10</span></div>
           </header>
 
           <div class="hero-copy">
@@ -97,9 +97,10 @@
             </p>
           </div>
 
-          <a class="update-card" href="./changelog.html#v1-2-44" data-update-modal="v1-2-44"><span class="update-card__version">1.2.44</span><h3>Standard backdrop for bottom overlays</h3><p>Use the same two-part backdrop beneath applicable bottom modals and floating islands.</p></a>
+          <a class="update-card" href="./changelog.html#v1-2-45" data-update-modal="v1-2-45"><span class="update-card__version">1.2.45</span><h3>Library navigation and shared sizes</h3><p>Make the catalogue readable at a glance and keep shared dimensions tied to reusable roles.</p></a>
 
-          <a class="update-card" href="./changelog.html#v1-2-43" data-update-modal="v1-2-43"><span class="update-card__version">1.2.43</span><h3>Guide freshness is advisory</h3><p>Report the version in use and recommend updating when a newer guide is available.</p></a>
+          <a class="update-card" href="./changelog.html#v1-2-44" data-update-modal="v1-2-44"><span class="update-card__version">1.2.44</span><h3>Standard backdrop for bottom overlays</h3><p>Use the same two-part backdrop beneath applicable bottom modals and floating islands.</p></a>
+<a class="update-card" href="./changelog.html#v1-2-43" data-update-modal="v1-2-43"><span class="update-card__version">1.2.43</span><h3>Guide freshness is advisory</h3><p>Report the version in use and recommend updating when a newer guide is available.</p></a>
 <a class="update-card" href="./changelog.html#v1-2-42" data-update-modal="v1-2-42"><span class="update-card__version">1.2.42</span><h3>Whole-screen fidelity and delivery checks</h3><p>Preserve source generation, continuous top surfaces and visible navigation; verify the real delivered screen.</p></a>
 <a class="update-card" href="./changelog.html#v1-2-41" data-update-modal="v1-2-41"><span class="update-card__version">1.2.41</span><h3>Familiar roles, clearer examples</h3><p>Preserve compatible component roles while organizing meaningful states and readable whole-screen examples.</p></a>
 <a class="update-card" href="./changelog.html#v1-2-40" data-update-modal="v1-2-40"><span class="update-card__version">1.2.40</span><h3>Choose corner roles from composition</h3><p>Resolve surface corners from the component and its bottom actions instead of applying one fallback radius to every card.</p></a>
@@ -249,9 +250,10 @@
       </section>
     </div>
 
-    <script src="./design-md-data.js?v=1.2.44"></script>
+    <script src="./design-md-data.js?v=1.2.45"></script>
     <script>
       const updates = {
+        "v1-2-45": {"version": "1.2.45", "title": "Library navigation and shared sizes", "body": "Make the catalogue readable at a glance and keep shared dimensions tied to reusable roles.", "items": ["Keep familiar library pages easy to find. Use readable section headings at overview zoom and show component details as readers zoom in.", "Keep one-off measurements local to their source or component. Share size variables when they represent a reusable role, such as a reference viewport."]},
         "v1-2-44": {"version": "1.2.44", "title": "Standard backdrop for bottom overlays", "body": "Use the same two-part backdrop beneath applicable bottom modals and floating islands.", "items": ["Reuse the two-part modal backdrop for applicable bottom overlays. Join both gradients at 70% opacity.", "Keep scrolling content behind a floating island and leave enough bottom scroll clearance for its last row."]},
         "v1-2-43": {"version": "1.2.43", "title": "Guide freshness is advisory", "body": "Report the version in use and recommend updating when a newer guide is available.", "items": ["Report both versions when the local guide differs from the published release.", "Continue using the latest available guide while an update is pending."]},
         "v1-2-42": {"version": "1.2.42", "title": "Whole-screen fidelity and delivery checks", "body": "Preserve source generation, continuous top surfaces and visible navigation; verify the real delivered screen.", "items": ["Keep the bottom safe area and Home Indicator on the same surface as the tab bar.", "Distinguish Original/Current, F1 and F2 from actual consumer modes, independently of product and account context.", "Preserve the complete status-bar and header background when replacing a legacy header with a genuine styled component.", "Use clipping only for a justified viewport or outer shape; preserve visible icon strokes and selected navigation halos.", "Verify the intended standalone screen in presentation and after reload, including footer and Home indicator.", "Keep native, local, published and fresh saved-record verification distinct."]},

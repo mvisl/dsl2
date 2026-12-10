@@ -1,6 +1,13 @@
 # Changelog
 
-## 1.2.44 - 2026-12-07
+## 1.2.45 - 2026-12-10
+
+- Keep familiar library pages easy to find. Use readable section headings at overview zoom and show component details as readers zoom in.
+- Keep one-off measurements local to their source or component. Share size variables when they represent a reusable role, such as a reference viewport.
+
+## 1.2.44
+
+Use the same two-part backdrop beneath applicable bottom modals and floating islands.
 
 - Reuse the two-part modal backdrop for applicable bottom overlays. Join both gradients at 70% opacity.
 - Keep scrolling content behind a floating island and leave enough bottom scroll clearance for its last row.
