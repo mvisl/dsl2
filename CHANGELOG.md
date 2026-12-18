@@ -1,6 +1,14 @@
 # Changelog
 
-## 1.2.45 - 2026-12-10
+## 1.2.46 - 2026-12-18
+
+- Compare the live screen with the target design before adding an action. Preserve the surrounding controls and reading order.
+- Choose typography by its role on the screen. After saving, check each text range for both a bound style and a separate color variable.
+- Let content scroll behind a floating toolbar. Check the last action and the raised edge of the active tab for overlap.
+
+## 1.2.45
+
+Make the catalogue readable at a glance and keep shared dimensions tied to reusable roles.
 
 - Keep familiar library pages easy to find. Use readable section headings at overview zoom and show component details as readers zoom in.
 - Keep one-off measurements local to their source or component. Share size variables when they represent a reusable role, such as a reference viewport.

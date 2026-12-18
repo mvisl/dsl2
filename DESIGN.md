@@ -1,7 +1,7 @@
 ---
 design_reference_id: mobile-app-design
-version: 1.2.45
-last_updated: 2026-12-10
+version: 1.2.46
+last_updated: 2026-12-18
 status: draft-for-ai-prototyping
 canonical_url: https://mvisl.github.io/dsl2/DESIGN.md
 changelog_url: https://mvisl.github.io/dsl2/CHANGELOG.md
@@ -55,9 +55,9 @@ Report which version is in use whenever the local and published versions differ.
 
 ## Status
 
-Version: 1.2.45 draft for AI prototyping
+Version: 1.2.46 draft for AI prototyping
 
-Last updated: 2026-11-19
+Last updated: 2026-12-18
 
 Primary scope:
 
@@ -561,6 +561,14 @@ Diagonal logo-tint gradients on cards should stay subtle. Use 10% opacity as the
 
 Use existing DSL text styles. Do not manually type font sizes or line heights when a style exists.
 
+### Adding a feature to an existing screen
+
+Open the current product at the intended viewport and account context. Follow the actual entry and return path. Compare the same state in the target design generation. Record which controls stay fixed, what scrolls and which element the new action affects. Preserve the surrounding hierarchy and behavior unless a specific change is required.
+
+Choose the text style by the role of the corresponding text on that screen. Measure the font, weight, size and line height, then check the closest approved style in the target generation. The general body row below is a starting point. Compact reading text can use a different scale. A link style with a similar size still has the wrong role for a paragraph.
+
+After saving, inspect each affected text range in every state. Verify the text style and resolved metrics separately from the fill variable and its resolved color. A text style can survive an edit while the color becomes a literal value. Reopen the screen and check line breaks, clipping and contrast with the actual content.
+
 ### Important Styles
 
 | Use | Style |
@@ -635,6 +643,8 @@ Badges, selected tab pills, and rounded icon buttons should use full capsule log
 ### Composition before a radius value
 
 Select the component and its action layout before resolving corner variables. A full-width lower row of one or two large actions uses the modal top-corner role (`Modal`) and lower-corner role (`ModalDown`). A compact action row and a surface without actions are separate patterns; do not enlarge their lower corners merely because another modal uses a large-action footer. Retain the documented scoped policy and verify the outer surface together with its clipped footer.
+
+For a floating filter toolbar, extend the scroll viewport behind the fade. Clipping the list at the start of the gradient makes the toolbar appear opaque. Keep fixed navigation separate. Scroll to the end and check that the final action clears the toolbar and remains tappable. Measure clearance against the visible outline of the selected tab, including any part that rises above the bar.
 
 For a bottom modal or floating terminal island that sits over scrolling content, reuse the standard two-part backdrop. From the bottom of the surface to its top edge, opacity goes from 100% to 70%; above that edge, a separate gradient goes from 70% to 0%. Both parts meet at 70% and use the same modal backdrop color. Keep the scroll viewport behind the island and reserve enough bottom scroll padding to bring the last row fully into view. Where the same island overlays different tabs, control both gradient parts with one component property.
 
@@ -1701,7 +1711,6 @@ fresh comprehensive audit; UX Core extraction exposed only its application shell
 
 - Apple HIG: https://developer.apple.com/design/human-interface-guidelines/
 - Android design: https://developer.android.com/design/ui/mobile
-- Figma component properties: https://help.figma.com/hc/en-us/articles/5579474826519-Explore-component-properties
 - NN/g usability heuristics: https://www.nngroup.com/articles/ten-usability-heuristics/
 - UX Core: https://keepsimple.io/ru/uxcore
 - Storybook Controls: https://storybook.js.org/docs/essentials/controls
