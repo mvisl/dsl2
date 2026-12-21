@@ -1,0 +1,94 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stop Loss · Устройства</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ececec;background:#191a1c;font:14px system-ui;height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px;background:#242527;border-bottom:1px solid #38393b}
+input,select{font:inherit;background:#151618;border:1px solid #47484a;border-radius:9px;color:inherit;padding:8px}
+input{width:76px}select{cursor:pointer;appearance:none;-webkit-appearance:none;padding:0 38px 0 12px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' stroke='%23ececec' fill='none' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px}
+select,input{height:38px;outline:none}
+select:focus-visible,input:focus-visible{border-color:#ff6633}
+label{display:flex;align-items:center;gap:8px}
+main{flex:1;min-height:0;overflow:hidden;display:flex;padding:30px;background:radial-gradient(#5c5e64 .85px,transparent 1px) #313338 0 0/18px 18px}
+#viewport{margin:auto;flex:none;position:relative;box-shadow:0 0 0 1px #91939a,0 12px 32px #0006}
+.grip{position:absolute;display:grid;place-items:center;touch-action:none;user-select:none}
+.grip::after{content:"";background:#c8cad1;border-radius:4px}
+.grip:hover::after,.grip.active::after{background:#ff7544}
+.side{width:24px;top:10px;bottom:10px;cursor:ew-resize}
+.side::after{width:4px;height:38px}
+.row{height:24px;left:10px;right:10px;cursor:ns-resize}
+.row::after{width:38px;height:4px}
+.corner{width:28px;height:28px;cursor:nwse-resize}
+.corner::after{width:9px;height:9px;border:2px solid #313338}
+.n{top:-23px}.s{bottom:-23px}.w{left:-23px}.e{right:-23px}
+.corner.n{top:-14px}.corner.s{bottom:-14px}.corner.w{left:-14px}.corner.e{right:-14px}
+.n.e,.s.w{cursor:nesw-resize}
+body.dragging iframe{pointer-events:none}
+body.dragging{user-select:none}
+iframe{border:0;display:block;transform-origin:top left;box-shadow:0 0 0 1px #444,0 14px 50px #0006;background:#111}
+</style>
+<header>
+<select aria-label="Устройство" id="devices"></select>
+<label><input type="number" aria-label="Ширина" min="320" max="2560" id="w"> × <input aria-label="Высота" type="number" min="320" max="2560" id="h"></label>
+</header>
+<main><div id="viewport"><div><iframe src="index.html" title="Default Stop Loss"></iframe></div></div></main>
+<script>
+const get=id=>document.getElementById(id),devices=get('devices'),w=get('w'),h=get('h')
+const stage=document.querySelector('main'),frame=document.querySelector('iframe')
+const presets=[['Компактный',320,568],['iPhone SE',375,667],['iPhone X',375,812],['iPhone 14',390,844],['iPhone 15 Pro',393,852],['iPhone 15 Pro Max',430,932],['Android S',360,800],['Android M',412,915],['Планшет',768,1024],['Планшет',820,1180]]
+for(const [name,x,y] of presets)devices.add(new Option(name+' · '+x+' × '+y,x+'x'+y))
+devices.add(new Option('Свой размер','custom'))
+function resize(){
+ const x=+w.value,y=+h.value
+ if(!x||!y||!w.validity.valid||!h.validity.valid)return
+ const factor=Math.min(1,(stage.clientWidth-60)/x,(stage.clientHeight-60)/y)
+ frame.width=x;frame.height=y
+ frame.style.transform='scale('+factor+')'
+ viewport.style.width=x*factor+'px'
+ viewport.style.height=y*factor+'px'
+ frame.parentNode.style.cssText='width:'+x*factor+'px;height:'+y*factor+'px;overflow:hidden'
+ if(!drag)history.replaceState(null,'','#'+x+'x'+y)
+}
+function set(x,y){
+ w.value=x;h.value=y
+ devices.value=presets.some(([,a,b])=>a==x&&b==y)?x+'x'+y:'custom'
+ resize()
+}
+devices.onchange=()=>devices.value==='custom'?w.select():set(...devices.value.split('x'))
+w.oninput=h.oninput=()=>{devices.value='custom';resize()}
+const viewport=get('viewport')
+let drag=null
+for(const dir of ['w','e','n','s','nw','ne','sw','se']){
+ const grip=document.createElement('span')
+ const dx=dir.includes('w')?-1:Number(dir.includes('e'))
+ const dy=dir.includes('n')?-1:Number(dir.includes('s'))
+ grip.className=['grip',dx&&dy?'corner':dx?'side':'row',...dir].join(' ')
+ grip.title=dx&&dy?'Изменить размер':dx?'Изменить ширину':'Изменить высоту'
+ viewport.append(grip)
+ grip.onpointerdown=e=>{
+  if(drag||e.button!==0)return
+  e.preventDefault()
+  grip.setPointerCapture(e.pointerId)
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,width:+frame.width,height:+frame.height,
+   scale:viewport.getBoundingClientRect().width/frame.width}
+  document.body.classList.add('dragging')
+  grip.classList.add('active')
+ }
+ grip.onpointermove=e=>{
+  if(e.pointerId!==drag?.id)return
+  const limit=n=>Math.max(320,Math.min(2560,Math.round(n)))
+  set(limit(drag.width+2*dx*(e.clientX-drag.x)/drag.scale),
+      limit(drag.height+2*dy*(e.clientY-drag.y)/drag.scale))
+ }
+ grip.onpointercancel=grip.onpointerup=grip.onlostpointercapture=e=>{
+  if(e.pointerId!==drag?.id)return
+  drag=null
+  document.body.classList.remove('dragging')
+  grip.classList.remove('active')
+  resize()
+ }
+}
+new ResizeObserver(resize).observe(stage)
+set(...(/^#\d+x\d+$/.test(location.hash)?location.hash.slice(1):'375x812').split('x'))
+</script></html>

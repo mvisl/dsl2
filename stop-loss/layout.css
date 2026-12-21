@@ -1,0 +1,160 @@
+body{display:block;background:#111}
+main{width:min(100%,500px);height:auto;min-height:100dvh;margin:auto;display:flex;flex-direction:column;--gap:16px}
+header{position:relative;height:88px;flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-top:44px}
+.status{position:absolute;top:0;width:100%;height:44px;background:url(top.png) center top no-repeat}
+#dismiss{color:#ff6633;font-size:17px;text-align:left;padding-left:12px;height:44px}
+header strong{font-size:18px;letter-spacing:-.45px}
+.account{background:url(top.png) right bottom;width:86px;height:44px;justify-self:end}
+.hero{position:relative;isolation:isolate;height:clamp(248px,66.13vw,315px);flex:none}
+#glass{top:0;width:50%;height:100%;z-index:0}
+canvas{width:133.33%;left:-17%;top:2%}
+h1,ul{position:absolute;z-index:2;pointer-events:none;left:var(--gap);margin:0}
+h1{top:6.45%;font-size:clamp(26px,8.53vw,39px);line-height:1.125;letter-spacing:-.055em}
+ul{bottom:16px;padding:0;list-style:none;color:#929395;font-size:clamp(14px,4.25vw,17px)}
+li{display:flex;align-items:center;height:32px;gap:8px}
+li:before{content:"";width:28px;height:28px;background:url(points.png) 0 -2px}
+li:nth-child(2):before{background-position:0 -34px}
+li:nth-child(3):before{background-position:0 -66px}
+.controls{padding:0 var(--gap)}
+article,section,footer{position:relative;left:auto;top:auto;width:100%}
+article{height:auto;min-height:240px;padding-bottom:10px;container-type:inline-size}
+#plot{height:auto;aspect-ratio:343/126}
+p{margin-top:calc((100cqw + 24px)*.36735 + 4px)}
+section{margin-top:12px}
+footer{margin:auto 0 0;padding:16px var(--gap) 0;flex:none}
+output{position:static;height:22px;padding-top:5px}
+.home{height:32px;background:url(foot.png) center bottom no-repeat}
+@media(max-width:374px){
+ main{--gap:12px}
+ .hero{height:clamp(210px,66vw,247px)}
+ ul{bottom:9px;font-size:clamp(13px,4.15vw,15px)}
+ li{height:28px;gap:5px}
+ li:before{zoom:.86}
+ header strong{font-size:16px}
+ #dismiss{font-size:15px}
+ .account{zoom:.85}
+ .status{background-size:100% auto}
+ header{height:82px;padding-top:38px}
+ #plot text{font-size:14px}
+ article{min-height:0}
+}
+@media(min-width:640px) and (orientation:landscape){
+ main{max-width:1030px;width:100%;padding:0 24px;display:grid;grid-template-columns:1fr 1.12fr;grid-template-rows:88px auto auto 24px 32px;align-content:center;column-gap:16px}
+ header,.home{grid-column:1/-1}
+ .hero,.controls{align-self:center}
+ .hero{height:auto;aspect-ratio:375/265}
+ h1{font-size:clamp(24px,3.6vw,38px)}
+ ul{font-size:clamp(12px,1.7vw,17px);bottom:6%}
+ li{height:clamp(26px,3.4vw,34px);gap:5px}
+ li:before{zoom:.85}
+ .reading{display:contents}
+ .controls{padding:0;grid-column:2;grid-row:3;align-self:end}
+ article{grid-column:2;grid-row:2;align-self:center}
+ main{height:100dvh;min-height:0;grid-template-rows:min(88px,12dvh) minmax(0,1fr) auto 24px 32px}
+ .hero{grid-column:1;grid-row:2;max-height:100%;overflow:hidden}
+ header{height:100%}
+ footer{align-self:end}
+ footer{grid-row:3}
+ output{grid-row:4}
+ footer,output{grid-column:1;padding-left:0;padding-right:0}
+}
+@media(max-height:740px){
+ .status,.home{display:none}
+ header{height:52px;padding:0}
+ main{grid-template-rows:52px auto auto 24px}
+}
+
+@media(min-width:640px) and (orientation:landscape) and (max-height:540px){
+ main{padding:0 12px;grid-template-columns:1fr 1fr}
+ .hero{width:min(100%,375px);justify-self:center}
+ .controls{max-width:390px;width:100%;justify-self:center}
+ article{min-height:0;padding-block:7px}
+ #plot{top:26px;width:min(100%,305px);left:50%;transform:translateX(-50%)}
+ p{margin-top:114px;padding-top:6px}
+ section{margin-top:6px;height:98px;padding:8px}
+ nav{margin-top:10px}
+}
+@media(min-width:600px) and (orientation:portrait){
+ main{justify-content:center}
+ footer{margin-top:8px}
+}
+@media(max-width:350px){li{gap:4px;font-size:13px}}
+
+#plot circle{transform-box:fill-box;transform-origin:center;transform:scaleY(var(--correct-y,1))}
+#level text{transform-origin:0 0;transform:scaleY(var(--correct-y,1))}
+#line,#level path{vector-effect:non-scaling-stroke}
+@media (orientation:portrait),(max-width:639px){
+ main{height:100dvh;overflow:hidden}
+ .reading{flex:1 1 0;min-height:0;display:flex;flex-direction:column;}
+ article{display:flex;flex-direction:column;flex:1 0 auto;margin:0 var(--gap);width:auto}
+ .controls{flex:none}
+ article{min-height:0}
+ article>*:not(#plot),section,output,.home{flex:none}
+ #plot{position:static;width:calc(100% + 24px);margin:5px -12px 0;aspect-ratio:auto;
+  height:0;flex:1 0 88px;min-height:88px;max-height:none}
+ p{margin-top:0}
+
+}
+
+@media(max-height:740px) and (orientation:portrait){
+ .hero{height:212px}
+ #glass{width:min(50%,158px);right:2%}
+ h1{font-size:clamp(25px,7.4vw,28px)}
+ ul{bottom:9px}
+ li{height:28px}
+ footer{padding-top:12px}
+}
+
+@media(min-width:640px) and (orientation:landscape) and (max-height:740px){
+ main{grid-template-rows:52px minmax(0,1fr) auto 24px}
+ article{max-height:100%;min-height:0;}
+ .hero{}
+ .hero ul{top:max(106px,52%);bottom:auto}
+}
+@media(max-height:600px) and (max-width:639px){
+ section{margin-top:8px;padding:8px 12px;height:98px}
+ nav{margin-top:10px}
+ footer{padding-top:8px}
+}
+
+@media(max-width:639px) and (max-height:630px){
+ .hero{height:164px}
+ #glass{width:124px;right:3%}
+ h1{font-size:23px;top:1px}
+ ul{bottom:4px;font-size:13px}
+ li{height:24px}
+ li:before{zoom:.75}
+ article{padding-block:8px}
+ p{margin-bottom:4px;padding-top:6px}
+ #plot{flex-basis:76px;min-height:76px}
+}
+/* The plot takes the remaining space, then compact the supporting content. */
+html,body{height:100%;overflow:hidden}
+main{height:var(--available,100dvh);min-height:0}
+.reading,article,.hero{overflow:visible}
+@media (orientation:portrait),(max-width:639px){
+ main.tight .hero{height:206px}
+ main.tight #glass{width:152px;right:2%}
+ main.tight h1{font-size:27px}
+ main.tight ul{bottom:8px;font-size:14px}
+ main.tight li{height:27px}
+ main.tight article{padding-block:8px}
+ main.tight p{padding-top:6px;margin-bottom:4px}
+ main.tight #plot{min-height:76px;flex-basis:76px}
+ main.short .hero{height:161px}
+ main.short h1{font-size:23px;top:2px}
+ main.short ul{bottom:4px;font-size:13px}
+ main.short li{height:24px}
+ main.short #glass{width:121px}
+ main.short section{margin-top:8px;height:98px;padding:8px 12px}
+ main.short nav{margin-top:10px}
+ main.short footer{padding-top:8px}
+ main.short output{height:19px;padding-top:2px}
+}
+@media(min-width:640px) and (orientation:landscape){
+ article,.hero{max-height:none;overflow:visible}
+ .hero{height:auto;min-height:203px}
+ main{grid-template-rows:52px minmax(0,1fr) auto 24px}
+ main .home,main .status{display:none}
+ header{padding:0}
+}
