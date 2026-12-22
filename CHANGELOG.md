@@ -1,6 +1,14 @@
 # Changelog
 
-## 1.2.46 - 2026-12-18
+## 1.2.47 - 2026-12-22
+
+- Align the label of a rounded field with its first content cell, including a leading card or currency symbol.
+- Use the built-in label and its inset variable. Remove extra label rows that duplicate text or clip the control.
+- Switch to the previous generation and back. Check the saved label position, padding and corners in both modes.
+
+## 1.2.46
+
+Keep the screen familiar and verify text styles, colors and floating controls in context.
 
 - Compare the live screen with the target design before adding an action. Preserve the surrounding controls and reading order.
 - Choose typography by its role on the screen. After saving, check each text range for both a bound style and a separate color variable.

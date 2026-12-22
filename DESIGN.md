@@ -1,7 +1,7 @@
 ---
 design_reference_id: mobile-app-design
-version: 1.2.46
-last_updated: 2026-12-18
+version: 1.2.47
+last_updated: 2026-12-22
 status: draft-for-ai-prototyping
 canonical_url: https://mvisl.github.io/dsl2/DESIGN.md
 changelog_url: https://mvisl.github.io/dsl2/CHANGELOG.md
@@ -55,9 +55,9 @@ Report which version is in use whenever the local and published versions differ.
 
 ## Status
 
-Version: 1.2.46 draft for AI prototyping
+Version: 1.2.47 draft for AI prototyping
 
-Last updated: 2026-12-18
+Last updated: 2026-12-22
 
 Primary scope:
 
@@ -560,6 +560,12 @@ Diagonal logo-tint gradients on cards should stay subtle. Use 10% opacity as the
 ## Typography
 
 Use existing DSL text styles. Do not manually type font sizes or line heights when a style exists.
+
+### Labels on rounded fields
+
+Align the label with the first content cell inside the control. If a card or currency symbol comes first, use the start of that cell. Keep the component’s own label enabled. Bind its inset to the field role so that the compact layout retains its original alignment.
+
+Check the saved screen in the target generation, switch back to the original and return to the target. Verify a single visible label per field, the gap below it, the full control height, padding and corner shape. If a field stays unchanged, inspect its master, inherited mode and local overrides before adding any layers.
 
 ### Adding a feature to an existing screen
 
