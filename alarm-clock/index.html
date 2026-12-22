@@ -4,18 +4,18 @@
 *{box-sizing:border-box}body{margin:0;background:#151617;color:#f5f5f6;font:16px/1.5 system-ui,sans-serif;color-scheme:dark}
 header,.bar{display:flex;align-items:center;justify-content:space-between;gap:8px}header{height:58px;padding:0 22px;border-bottom:1px solid #343536}
 header b,a{color:#ff906a}a{font-size:14px}h1,h2{font-size:17px;margin:0;font-weight:600}h1 b{margin-right:16px}h3{font-size:13px;color:#b9bbbf;letter-spacing:.06em;text-transform:uppercase;margin:24px 0 12px}
-main{display:grid;grid-template-columns:240px minmax(400px,1fr) minmax(370px,35%);height:calc(100dvh - 58px)}
+main{display:grid;grid-template-columns:28% 1fr 28%;height:calc(100dvh - 58px)}
 aside,section{min-width:0;padding:20px;background:#1e1f21;overflow:auto}
 button,input,select{font:inherit;color:inherit;border:1px solid #47484a;background:#27282a;border-radius:9px;cursor:pointer;padding:9px 12px}
 button:hover{background:#393a3d}select{appearance:none;width:100%;margin:5px 0 15px;background:#27282a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='M2 2l5 5 5-5' fill='none' stroke='%23ccc' stroke-width='1.6'/%3E%3C/svg%3E") right 14px center no-repeat}
 label,p,dl,#status{font-size:14px;color:#c4c6cb}input{accent-color:#ff6633;vertical-align:middle}
 #copy{background:#ff693b;color:#111;font-weight:650;border:none;font-size:14px}#replay{width:100%;margin-top:16px}
-article{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;min-height:0;padding:14px 0}
+article{background:var(--constructor-stage,#2a2b2e);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;min-height:0;padding:14px 0}
 #device{position:relative;width:375px;height:812px;flex:none;transform-origin:top left;background:#111 url('article.png') center/cover no-repeat;border-radius:20px;box-shadow:0 14px 44px #0004}
 #holder{flex:none}#share{position:absolute;top:102px;left:319px;width:44px;height:44px;padding:2px;border:0;background:#111;border-radius:50%}
 #disk,#glyph{display:grid;place-items:center}#disk{position:relative;border-radius:50%;width:40px;height:40px;background:#242526}
 dl{display:grid;grid-template-columns:1fr auto;gap:9px}dd{margin:0;color:white;font-variant-numeric:tabular-nums}section{display:flex;flex-direction:column}
-pre{margin:6px 0 0;background:#111214;color:#f2cfaf;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;padding:14px;font:13px/1.6 ui-monospace,monospace;border-radius:12px;min-height:280px;flex:1}
+pre{margin:6px 0 0;background:#111214;color:#f2cfaf;white-space:pre;overflow:auto;padding:14px;font:13px/1.6 ui-monospace,monospace;border-radius:12px;min-height:280px;flex:1}
 code{color:#ffad91}#status{text-align:center}details{margin-top:14px;font-size:14px}summary{cursor:pointer}hr{border:0;border-top:1px solid #393a3c;margin:22px 0}
 @media(max-width:1010px){main{height:auto;grid-template-columns:220px 1fr}section{grid-column:1/-1;height:650px}article{height:calc(100dvh - 58px);min-height:610px}}
 @media(max-width:640px){main{display:flex;flex-direction:column}article{order:-1;height:76dvh;min-height:515px}header{padding:0 12px}h1 b{display:none}aside,section{padding:16px}section{border-top:1px solid #444}#status{font-size:13px}}
@@ -31,8 +31,8 @@ code{color:#ffad91}#status{text-align:center}details{margin-top:14px;font-size:1
 <article><div id="holder"><div id="device"><button id="share" aria-label="Share"><span id="disk"><span id="glyph"><svg width="15" height="18" viewBox="0 0 15 18" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M4.375 3.68286C4.21549 3.68286 4.08447 3.63444 3.98193 3.5376C3.88509 3.44076 3.83667 3.31828 3.83667 3.17017C3.83667 3.02775 3.89648 2.89673 4.01611 2.7771L6.69067 0.187988C6.76473 0.119629 6.83309 0.0712076 6.89575 0.0427246C6.96411 0.0142416 7.03817 0 7.11792 0C7.19198 0 7.26033 0.0142416 7.323 0.0427246C7.39136 0.0712076 7.46257 0.119629 7.53662 0.187988L10.2112 2.7771C10.3251 2.89673 10.3821 3.02775 10.3821 3.17017C10.3821 3.31828 10.3308 3.44076 10.2283 3.5376C10.1257 3.63444 9.99756 3.68286 9.84375 3.68286C9.68425 3.68286 9.55322 3.62305 9.45068 3.50342L8.12622 2.1106L7.11792 1.04248L6.09253 2.1106L4.77661 3.50342C4.66838 3.62305 4.53451 3.68286 4.375 3.68286ZM7.11792 11.7065C6.95842 11.7065 6.81885 11.6524 6.69922 11.5442C6.58529 11.4303 6.52832 11.2964 6.52832 11.1426V2.81128L6.62231 0.743408C6.62231 0.612386 6.66789 0.498454 6.75903 0.401611C6.85588 0.299072 6.9755 0.247803 7.11792 0.247803C7.25464 0.247803 7.36857 0.299072 7.45972 0.401611C7.55656 0.498454 7.60498 0.612386 7.60498 0.743408L7.69897 2.81128V11.1426C7.69897 11.2964 7.63916 11.4303 7.51953 11.5442C7.4056 11.6524 7.27173 11.7065 7.11792 11.7065ZM3.34961 17.9956C2.27295 17.9956 1.44409 17.7051 0.863037 17.124C0.287679 16.543 0 15.7141 0 14.6375V8.44238C0 7.36572 0.287679 6.53971 0.863037 5.96436C1.44409 5.3833 2.27295 5.09277 3.34961 5.09277H5.08423V6.28052H3.34106C2.65177 6.28052 2.11914 6.46851 1.74316 6.84448C1.37288 7.21476 1.18774 7.7474 1.18774 8.44238V14.6375C1.18774 15.3324 1.37288 15.8679 1.74316 16.2439C2.11914 16.6199 2.65177 16.8079 3.34106 16.8079H10.8691C11.5698 16.8079 12.1082 16.6199 12.4841 16.2439C12.8601 15.8679 13.0481 15.3324 13.0481 14.6375V8.44238C13.0481 7.7474 12.8601 7.21476 12.4841 6.84448C12.1082 6.46851 11.5698 6.28052 10.8691 6.28052H9.14307V5.09277H10.8691C11.9515 5.09277 12.7804 5.3833 13.3557 5.96436C13.9368 6.53971 14.2273 7.36572 14.2273 8.44238V14.6375C14.2273 15.7141 13.9368 16.543 13.3557 17.124C12.7804 17.7051 11.9515 17.9956 10.8691 17.9956H3.34961Z" fill="white"/>
 </svg></span></span></button></div></div><div id="status" role="status"></div></article>
-<section><div class="bar"><h2>JavaScript</h2><button id="copy">Copy code</button></div>
-<p>Copy the full snippet into your article entry handler. Set <code>userId</code> and match the selectors to your button, disk and icon. Call <code>dispose()</code> on exit.</p>
+<section><div class="bar"><select aria-label="Technology" id="tech" style="width:auto;padding-right:36px;margin:0"><option value="js">JavaScript</option><option value="vue">Vue 3</option><option value="cordova">Cordova</option></select><button id="copy">Copy code</button></div>
+<p id="hint"></p>
 <pre id="source" tabindex="0"></pre><details><summary>Integration notes</summary><p>Use a 44 px target with a positioned 40 px disk, visible overflow and a centered icon wrapper. Keep the existing Share action. Show on the first five visits per user in this browser. Stop after the first tap. Replay resets only the demo. The snippet follows the system motion preference.</p></details></section></main>
 <script id="logic">
 // Attach once per article opening. Call dispose() on exit.
@@ -111,6 +111,88 @@ function alarmClock(button, disk, icon, store, options = {}) {
 
 </script><script>
 const el=id=>document.getElementById(id);
+// Three direct children: controls, preview, code. Keep smaller layouts page-specific.
+function constructorPanels(root, key) {
+  const style = document.createElement('style');
+  style.textContent = `
+    .cp-grid{position:relative;grid-template-columns:var(--cp-left) minmax(0,1fr) var(--cp-right)}
+    .cp-grip{position:absolute;top:0;bottom:0;width:18px;cursor:col-resize;touch-action:none;z-index:5;display:grid;place-items:center;outline:none}
+    .cp-grip::before{content:"";position:absolute;inset:0 auto;width:1px;background:#ffffff12}
+    .cp-grip svg{position:relative;opacity:0;border-radius:10px;background:#36383b;color:white;transition:opacity .12s}
+    .cp-grip:is(:hover,:focus-visible,.active) svg{opacity:1}
+    .cp-grip:is(:hover,:focus-visible,.active)::before{background:#ff6633;width:2px}
+    .cp-grip[hidden]{display:none}`;
+  document.head.append(style);
+  let saved = {}, drag;
+  try { saved = JSON.parse(localStorage.getItem(key)) || {} } catch {}
+  const sides = ['left','right'];
+  const handles = sides.map(side => {
+    const handle = document.createElement('div');
+    handle.className = 'cp-grip';
+    handle.tabIndex = 0;
+    handle.setAttribute('role','separator');
+    handle.setAttribute('aria-orientation','vertical');
+    handle.setAttribute('aria-label','Resize '+side+' panel');
+    handle.title = 'Drag or use arrow keys. Double-click to reset both panels.';
+    handle.style[side] = 'calc(var(--cp-'+side+') - 9px)';
+    handle.innerHTML = '<svg aria-hidden="true" width="18" height="34"><path d="M6 13l-4 4 4 4m6-8 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+    const sign = side === 'left' ? 1 : -1;
+    handle.onpointerdown = e => {
+      if (e.button || drag) return;
+      handle.setPointerCapture(e.pointerId);
+      handle.classList.add('active');
+      drag = {id:e.pointerId, x:e.clientX, start:+handle.ariaValueNow};
+      e.preventDefault();
+    };
+    handle.onpointermove = e => {
+      if (drag?.id === e.pointerId && handle.hasPointerCapture(e.pointerId))
+        change(drag.start + sign*(e.clientX-drag.x));
+    };
+    handle.onlostpointercapture = () => {
+      handle.classList.remove('active');
+      drag = null;
+      persist();
+    };
+    function change(value) {
+      saved[side] = Math.round(Math.max(+handle.ariaValueMin,Math.min(+handle.ariaValueMax,value)));
+      layout();
+    }
+    handle.ondblclick = () => { saved = {}; layout(); persist() };
+    handle.onkeydown = e => {
+      if(e.key === 'Home') return handle.ondblclick();
+      if(!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      change(+handle.ariaValueNow + sign*(e.key==='ArrowLeft'?-10:10));
+      persist();
+    };
+    root.append(handle);
+    return handle;
+  });
+  function persist(){try{localStorage.setItem(key,JSON.stringify(saved))}catch{}}
+  function layout(){
+    const width = root.clientWidth;
+    const desktop = width > 1010;
+    root.classList.toggle('cp-grid',desktop);
+    handles.forEach(h=>h.hidden=!desktop);
+    if(!desktop) return;
+    const budget = width-390, min = 300;
+    const initial = Math.min(460, Math.round(width*.28), Math.floor(budget/2));
+    const widths = sides.map(s=>Math.max(min,Number.isFinite(saved[s])?saved[s]:initial));
+    widths[0] = Math.min(widths[0],budget-min);
+    widths[1] = Math.min(widths[1],budget-widths[0]);
+    handles.forEach((h,i)=>{
+      root.style.setProperty('--cp-'+sides[i],widths[i]+'px');
+      h.ariaValueMin = min;
+      h.ariaValueMax = budget-widths[1-i];
+      h.ariaValueNow = widths[i];
+    });
+  }
+  layout();
+  new ResizeObserver(layout).observe(root);
+}
+
+constructorPanels(document.querySelector('main'),'constructor.alarm.panels.v1');
+el('tech').onchange=updateCode;
 const area=document.querySelector('article');
 new ResizeObserver(()=>{
  const k=Math.min(1,(area.clientWidth-20)/375,(area.clientHeight-68)/812);
@@ -126,20 +208,77 @@ function run(){
  const store={getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)};
  dispose=alarmClock(el('share'),el('disk'),el('glyph'),store,{repeats,interval,reduce:el('reduce').checked});
  el('status').textContent=el('reduce').checked||media.matches?'Reduced motion uses one static outline.':'Press Share to stop the animation.';
- el('source').textContent=`// On article entry, supply your stable userId.
-const dispose = alarmClock(
-  document.querySelector('#share'),
+ updateCode();
+}
+function updateCode(){
+ const repeats=Number(el('count').value),interval=Number(el('gap').value);
+ const tech=el('tech').value;
+ const core=el('logic').textContent.trim();
+ const opts=`{ repeats: ${repeats}, interval: ${interval}, key: 'news.share.' + userId }`;
+ const args=`document.querySelector('#share'),
   document.querySelector('#disk'),
   document.querySelector('#glyph'),
-  localStorage,
-  { repeats: ${repeats}, interval: ${interval}, key: 'news.share.' + userId }
+  localStorage, ${opts}`;
+ let code=`// On article entry, supply your stable userId.
+const dispose = alarmClock(
+  ${args}
 );
 // Call dispose() on exit.
 
-`+el('logic').textContent.trim();
+${core}`;
+ let hint='Set userId and match the three selectors. Call dispose() when leaving the article.';
+ if(tech==='cordova'){
+   hint='Load this script once. After deviceready, call mountShare(userId) when the article opens. Call its returned cleanup function on exit. Requires Web Animations in the WebView.';
+   code=`function mountShare(userId) {
+  const dispose = alarmClock(
+    ${args.replaceAll('\n','\n  ')}
+  );
+  document.addEventListener('pause', dispose);
+  return () => {
+    document.removeEventListener('pause', dispose);
+    dispose();
+  };
+}
+
+${core}`;
+ }
+ if(tech==='vue'){
+   hint='Save as ShareMotion.vue. Pass user-id, put your Share icon in the slot and bind @share to the existing action. Mount once per article.';
+   code=`<template>
+  <button ref="button" type="button" aria-label="Share" @click="$emit('share')">
+    <span ref="disk"><span ref="glyph"><slot /></span></span>
+  </button>
+</template>
+
+<script setup>
+import { ref, onMounted, onBeforeUnmount } from 'vue'
+const props = defineProps({ userId: { type: [String, Number], required: true } })
+defineEmits(['share'])
+const button = ref(null), disk = ref(null), glyph = ref(null)
+let dispose
+onMounted(() => {
+  const userId = props.userId
+  dispose = alarmClock(button.value, disk.value, glyph.value,
+    localStorage, ${opts})
+})
+onBeforeUnmount(() => dispose?.())
+
+${core}
+</scr`+`ipt>
+
+<style scoped>
+button, span { display: grid; place-items: center; overflow: visible }
+button { width: 44px; height: 44px; padding: 0; border: none; background: transparent; color: inherit }
+button > span { position: relative; width: 40px; height: 40px; border-radius: 50%; background: var(--share-surface, #252525) }
+</style>`;
+ }
+ el('hint').textContent=hint;
+ el('source').textContent=code;
  const link=el('download');
+ link.download=tech==='vue'?'ShareMotion.vue':'alarm-clock-'+tech+'.js';
+ link.textContent=tech==='vue'?'Download Vue':'Download JS';
  if(link.href) URL.revokeObjectURL(link.href);
- link.href=URL.createObjectURL(new Blob([el('source').textContent],{type:'text/javascript'}));
+ link.href=URL.createObjectURL(new Blob([el('source').textContent],{type:tech==='vue'?'text/plain':'text/javascript'}));
  el('copy').textContent='Copy code';
 }
 el('share').onclick=()=>el('status').textContent='Stopped on Share. Press Replay to start again.';
