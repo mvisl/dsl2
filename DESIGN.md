@@ -1,7 +1,7 @@
 ---
 design_reference_id: mobile-app-design
-version: 1.2.47
-last_updated: 2026-12-22
+version: 1.2.48
+last_updated: 2026-12-25
 status: draft-for-ai-prototyping
 canonical_url: https://mvisl.github.io/dsl2/DESIGN.md
 changelog_url: https://mvisl.github.io/dsl2/CHANGELOG.md
@@ -55,9 +55,9 @@ Report which version is in use whenever the local and published versions differ.
 
 ## Status
 
-Version: 1.2.47 draft for AI prototyping
+Version: 1.2.48 draft for AI prototyping
 
-Last updated: 2026-12-22
+Last updated: 2026-12-25
 
 Primary scope:
 
@@ -819,6 +819,13 @@ Container-level structure:
 
 - `Layout=Floating`
 - `Layout=Grouped`
+
+Choosing a control:
+
+- Keep smart filter rows transparent. Apply blur to the scrolling header only when content passes underneath.
+- For floating tabs, give only the active tab a background. Use a shared track for presets of one setting.
+- Use orange text on a subtle tint when results take priority. Use white text on solid orange when the selection changes the whole view.
+- In a component preview, keep the app background on a separate layer so it stays behind when the control is copied.
 
 Floating:
 

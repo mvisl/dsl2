@@ -1,6 +1,14 @@
 # Changelog
 
-## 1.2.47 - 2026-12-22
+## 1.2.48 - 2026-12-25
+
+- Keep smart filter rows transparent. Apply blur to the scrolling header only when content passes underneath.
+- For floating tabs, give only the active tab a background. Use a shared track for presets of one setting.
+- Use orange text on a subtle tint when results take priority. Use white text on solid orange when the selection changes the whole view.
+
+## 1.2.47
+
+Align labels with field content and check that each layout survives a mode change.
 
 - Align the label of a rounded field with its first content cell, including a leading card or currency symbol.
 - Use the built-in label and its inset variable. Remove extra label rows that duplicate text or clip the control.
