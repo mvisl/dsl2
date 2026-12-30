@@ -7,7 +7,7 @@ const attachmentPath=path=>/^\/data\/attachments\/[a-f0-9]{32}\.(png|jpg|webp|gi
 const writableJSON=path=>['/api/decisions','/api/screens','/api/inbox','/api/calibration'].includes(path)||/^\/api\/inbox\/([-\w]{1,100})(?:\/(archive|response))?$/.test(path);
 const depositContexts=['current28','historical11'];
 // Mirror of github/editor-selectors.js (this classic worker cannot import it); a test keeps them equal.
-const walletProfiles=['collapsed','cfd','portfolioEntry'],editorNativeSelectors=['historicalMore','accountBenefits','depositSeven','optionsSheet','outcomeScreen','marketsList','metatrader','reports','internalTransfer','historicalWallet','instrumentSearch','about','onboarding','calendar','news','notificationSettings','welcomeBonus','productInbox','personalDetails','settingsProfile','depositTier','accountHistory','depositWarning','paymentOverlay','recurringDraft','withdrawalDraft','depositExtended','depositDraft','markets','notifications','currentPayments','fcilPayments','fcilWallet','wallet','nativeTrades','f1Trades','currentMore','originalActive'],editorSelectors=['screen','workingCopy','profile',...editorNativeSelectors,'depositContext'];
+const walletProfiles=['collapsed','cfd','portfolioEntry'],editorNativeSelectors=['historicalMore','accountBenefits','depositSeven','optionsSheet','outcomeScreen','marketsList','metatrader','reports','internalTransfer','historicalWallet','instrumentSearch','about','onboarding','calendar','news','notificationSettings','welcomeBonus','productInbox','personalDetails','settingsProfile','depositTier','accountHistory','depositWarning','paymentOverlay','recurringDraft','withdrawalDraft','depositExtended','depositDraft','markets','notifications','currentPayments','fcilPayments','fcilWallet','wallet','nativeTrades','f1Trades','currentMore','originalActive','puzzle'],editorSelectors=['screen','workingCopy','profile',...editorNativeSelectors,'depositContext','sourceFrame'];
 /** Exact editor selectors (one source: record, local copy with its exact parent, or one native selector) or null. */
 function exactEditorSelectors(params,{drop=[],allowEmpty=false}={}){
  for(const name of params.keys())if(!editorSelectors.includes(name)&&!drop.includes(name))return null;
@@ -15,6 +15,8 @@ function exactEditorSelectors(params,{drop=[],allowEmpty=false}={}){
  if(!query.size)return allowEmpty?query:null;
  const natives=editorNativeSelectors.filter(name=>query.has(name));if(natives.length>1)return null;const native=natives[0],record=query.has('screen'),copy=query.has('workingCopy');
  if(!native&&!record&&!copy)return null;
+ if(query.has('sourceFrame')&&(!native||!/^\d{1,12}:\d{1,12}$/.test(query.get('sourceFrame'))))return null;
+ if(query.has('puzzle')&&(!/^lab-(new-deal|trades-more|settings-more|card-amount|face-review|empty-states|trade-sequence|invest-chooser)-puzzles-[0-9]+-[0-9]+$/.test(query.get('puzzle'))||query.has('profile')))return null;
  if(query.has('currentMore')&&query.get('currentMore')!=='native')return null;
  if(query.has('originalActive')&&(!['F1','F2'].includes(query.get('originalActive'))||query.has('profile')))return null;
  if(query.has('fcilWallet')&&!walletProfiles.includes(query.get('fcilWallet')))return null;
@@ -24,15 +26,62 @@ function exactEditorSelectors(params,{drop=[],allowEmpty=false}={}){
  return query;
 }
 const fallback=(message,status=503)=>new Response(message,{status,headers:{'Cache-Control':'no-store','Content-Type':'text/plain; charset=utf-8','X-Content-Type-Options':'nosniff'}});
+function parseMobilePreview(url,root,dropMount,localDraft,previews,pending){
+ if(!url.pathname.startsWith(root)||url.hash)return null;
+ const path=url.pathname.slice(root.length);
+ if(!pending&&path==='prototype/'&&url.searchParams.has('puzzleNode')){
+  const q=new URLSearchParams(url.searchParams);
+  if(dropMount)q.delete('_mount');
+  if(q.size!==2||!/^\d{1,12}:\d{1,12}$/.test(q.get('puzzleNode'))||
+     !q.has('screen')||!/^[-\w.]{1,160}$/.test(q.get('screen')))return null;
+  return path+'?'+q;
+ }
+ const match=/^native-family-preview\/(amount|empty-states|face-review|new-deal|switchers|trade-sequence|trades-more)\/index\.html$/.exec(path);
+ if(!match)return null;
+ const q=new URLSearchParams(url.searchParams);
+ if(dropMount)q.delete('_mount');
+ const chooser=match[1]==='switchers';
+ const draft=q.has('workingCopy');
+ if(draft&&(!localDraft||q.has('screen')))return null;
+ const saved=q.has('screen')||draft;
+ if(saved&&!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(q.get(draft?'workingCopy':'screen')))return null;
+ const owner=q.has('variantNode'),node=q.get('node'),family=q.get('family');
+ const isNode=value=>/^\d{1,12}:\d{1,12}$/.test(value);
+ if(q.size!==(chooser?2:1)+(saved?1:0)+(owner?1:0)||!isNode(node)||
+    (chooser&&!['demo','wallet'].includes(family)))return null;
+ if(owner&&(!chooser||!saved||!isNode(q.get('variantNode'))))return null;
+ const face=match[1]==='face-review';
+ // A pending link can ask for sign-in. Only a verified packet may resolve it.
+ if(pending)return face||chooser?path+'?'+q:null;
+ if(face&&node!==previews?.face)return null;
+ if(chooser){
+  const pair=previews?.[family];
+  const alias=!saved&&family==='demo'&&node===previews?.demoAlias;
+  if(!Array.isArray(pair)||pair.length!==2||(!alias&&!pair.includes(node)))return null;
+  if(owner){
+   const from=q.get('variantNode');
+   if(!pair.includes(from)||(family==='wallet'&&(from!==pair[0]||node!==pair[1])))return null;
+  }
+ }
+ return path+'?'+q;
+}
+function mobilePreviewPath(url,root,dropMount=true,localDraft=false,previews){
+ return parseMobilePreview(url,root,dropMount,localDraft,previews,false);
+}
 function signInEntry(request){
  const current=new URL(request.url),root=new URL(self.registration.scope),entry=new URL('workspace-preview.html',root);
+ const preview=mobilePreviewPath(current,mountPath);
+ const pending=parseMobilePreview(current,mountPath,true,false,null,true);
+ if(pending)entry.searchParams.set('pendingPreview','private/'+pending);
+ const scopedDraft=current.pathname.startsWith(mountPath+'native-family-preview/')&&current.searchParams.has('workingCopy');
+ if(preview)entry.searchParams.set('returnTo','private/'+preview);
  // Direct editor: every supported selector survives exactly; a stale _mount is discarded; anything else
  // unknown, duplicate or incompatible withholds the return target instead of continuing to the bare editor.
  if(['editor/','editor/index.html'].some(p=>current.pathname===mountPath+p)){
   const params=exactEditorSelectors(current.searchParams,{drop:['_mount'],allowEmpty:true});
   if(params)entry.searchParams.set('returnTo',current.pathname.slice(root.pathname.length)+(params.size?'?'+params:''));
  }
- if(['prototype/','prototype/index.html'].some(p=>current.pathname===mountPath+p)){const params=new URLSearchParams();
+ if(!current.searchParams.has('puzzleNode')&&['prototype/','prototype/index.html'].some(p=>current.pathname===mountPath+p)){const params=new URLSearchParams();
   for(const name of ['screen','record','profile','optionsSheet','nativeTrades','f1Trades','map','view']){const values=current.searchParams.getAll(name);if(values.length===1&&/^[-\w:;.]{1,160}$/.test(values[0]))params.set(name,values[0])}
   // Prototype Deposit context survives exactly or the return target is withheld; never defaulted to 28.
   const contexts=current.searchParams.getAll('depositContext'),context=contexts.length===1&&depositContexts.includes(contexts[0]);if(context)params.set('depositContext',contexts[0]);
@@ -52,8 +101,9 @@ function signInEntry(request){
  }
  if(['inbox/','inbox/index.html'].some(p=>current.pathname===mountPath+p)){const values=current.searchParams.getAll('request');if(values.length===1&&/^[-\w]{1,100}$/.test(values[0]))entry.searchParams.set('inbox',values[0])}
  const href=entry.href.replaceAll('&','&amp;').replaceAll('"','&quot;');
- const localCopyOmitted=['prototype/','prototype/index.html'].some(p=>current.pathname===mountPath+p)&&current.searchParams.has('workingCopy');
- const entryScript=localCopyOmitted?'<script type="module" src="'+new URL('prototype-copy-entry.js',root).pathname+'"></script>':'';
+ const localCopyOmitted=scopedDraft||['prototype/','prototype/index.html'].some(p=>current.pathname===mountPath+p)&&current.searchParams.has('workingCopy');
+ const stageLocal=scopedDraft?(mobilePreviewPath(current,mountPath,true,true)||parseMobilePreview(current,mountPath,true,true,null,true)):localCopyOmitted&&entry.searchParams.has('returnTo');
+ const entryScript=stageLocal?'<script type="module" src="'+new URL('runtime-20261230a/prototype-copy-entry.js',root).pathname+'"></script>':'';
  const notice=localCopyOmitted?'Локальный черновик по этой ссылке не откроется. Вернитесь к нему в конструкторе на устройстве, где он создан.':'Для этого экрана нужен GitHub-вход. После входа можно открыть исходный экран. Локальный черновик доступен только на устройстве, где он создан.';
  return new Response('<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="referrer" content="no-referrer"><title>Вход в рабочий стол</title><body style="font:18px system-ui;background:#151515;color:#eee;padding:48px;max-width:640px"><h1>Войдите в рабочий стол</h1><p>'+notice+'</p><a style="color:#f9a367" href="'+href+'">Продолжить через GitHub →</a>'+entryScript+'</body></html>',{status:401,headers:{'Cache-Control':'no-store','Content-Type':'text/html; charset=utf-8','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'"}});
 }
@@ -62,12 +112,12 @@ self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 // History navigation hints are not credentials; HTTP referrers never carry hashes.
 // Keep exact origin/path/other query fields plus the root-issued random entry.
-function rootReferrer(referrer,sourceURL){try{const actual=new URL(referrer),source=new URL(sourceURL);for(const url of [actual,source]){url.hash='';url.searchParams.delete('returnTo');url.searchParams.delete('inbox')}return actual.href===source.href}catch{return false}}
+function rootReferrer(referrer,sourceURL){try{const actual=new URL(referrer),source=new URL(sourceURL);for(const url of [actual,source]){url.hash='';if(url.searchParams.has('returnTo')&&url.searchParams.getAll('resumeCopy').length===1&&url.searchParams.get('resumeCopy')==='1')url.searchParams.delete('resumeCopy');url.searchParams.delete('returnTo');url.searchParams.delete('pendingPreview');url.searchParams.delete('inbox')}return actual.href===source.href}catch{return false}}
 function forget(broker){for(const[id,value]of brokers)if(value===broker)brokers.delete(id);for(const item of broker.pending.values()){clearTimeout(item.timer);item.resolve((item.type==='api'?apiFailure:fallback)('GitHub sign-in required',401))}broker.pending.clear();broker.entries.clear();broker.port.close()}
 function issueUIEntry(broker,value){
  const url=new URL(value),paths=['prototype/','prototype/index.html','editor/','editor/index.html','compose/','compose/index.html','inbox/','inbox/index.html','calibration/','calibration/index.html','index.html'];
- if(![...brokers.values()].includes(broker)||url.origin!==self.location.origin||url.username||url.password||url.hash||url.href.length>2048||!paths.some(path=>url.pathname===mountPath+path))throw Error('Exact private UI entry required');
- const editor=['editor/','editor/index.html'].some(path=>url.pathname===mountPath+path),prototype=['prototype/','prototype/index.html'].some(path=>url.pathname===mountPath+path);if(editor&&!exactEditorSelectors(url.searchParams))throw Error('Exact editor selector required');if(prototype){const allowed=['screen','record','workingCopy','profile','optionsSheet','nativeTrades','f1Trades','map','view','depositContext'],query=new URLSearchParams();for(const[key,value]of url.searchParams){if(!allowed.includes(key)||query.has(key)||!/^[-\w:;.]{1,160}$/.test(value)||key==='depositContext'&&!depositContexts.includes(value))throw Error('Exact private selector required');query.set(key,value)}}
+ if(![...brokers.values()].includes(broker)||url.origin!==self.location.origin||url.username||url.password||url.hash||url.href.length>2048||(!paths.some(path=>url.pathname===mountPath+path)&&!mobilePreviewPath(url,mountPath,false,true,broker.previews)))throw Error('Exact private UI entry required');
+ const editor=['editor/','editor/index.html'].some(path=>url.pathname===mountPath+path),prototype=['prototype/','prototype/index.html'].some(path=>url.pathname===mountPath+path);if(editor&&!exactEditorSelectors(url.searchParams))throw Error('Exact editor selector required');if(prototype&&!mobilePreviewPath(url,mountPath,false)){const allowed=['screen','record','workingCopy','profile','optionsSheet','nativeTrades','f1Trades','map','view','depositContext'],query=new URLSearchParams();for(const[key,value]of url.searchParams){if(!allowed.includes(key)||query.has(key)||!/^[-\w:;.]{1,160}$/.test(value)||key==='depositContext'&&!depositContexts.includes(value))throw Error('Exact private selector required');query.set(key,value)}}
  // Nested calibration frames carry only the explicit QA scope flag; owner canonical uses the bare path.
  if(['calibration/','calibration/index.html'].some(path=>url.pathname===mountPath+path)&&url.search&&url.search!=='?calibrationQA=1')throw Error('Exact calibration selector required');
  url.searchParams.delete('_mount');for(const[key,item]of broker.entries)if(item.expires<Date.now())broker.entries.delete(key);if(broker.entries.size>=8)throw Error('Too many pending entries');
@@ -86,7 +136,7 @@ self.addEventListener('message',event=>{
  }
  if(event.data?.type!=='private-mount'||!event.ports?.[0])return;
  const old=brokers.get(event.source.id);if(old)forget(old);
- const broker={port:event.ports[0],pending:new Map(),entries:new Map(),next:0,entry:crypto.randomUUID(),sourceURL:source.href};brokers.set(event.source.id,broker);
+ const broker={previews:event.data.previews,port:event.ports[0],pending:new Map(),entries:new Map(),next:0,entry:crypto.randomUUID(),sourceURL:source.href};brokers.set(event.source.id,broker);
  broker.port.onmessage=message=>{
   const data=message.data;if(data?.type==='close'){forget(broker);return}
   if(data?.type==='open-entry'&&Number.isSafeInteger(data.requestId)){
